@@ -5,6 +5,20 @@
  * @package SD_Automation
  * @since 1.0.0
  */
+
+// Get products from custom post type
+$products_query = new WP_Query(array(
+    'post_type' => 'product',
+    'posts_per_page' => 4,
+    'post_status' => 'publish',
+    'orderby' => 'menu_order',
+    'order' => 'ASC',
+));
+
+if (!$products_query->have_posts()) {
+    wp_reset_postdata();
+    return;
+}
 ?>
 
 <section class="section-padding bg-soft-grey" id="products">
@@ -15,60 +29,92 @@
         </div>
         
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <!-- Product 1: Simple Facebook -->
-            <div class="modern-card p-6 flex flex-col items-center">
+            <?php 
+            $index = 0;
+            $total = $products_query->post_count;
+            
+            while ($products_query->have_posts()) : $products_query->the_post();
+                $product_id = get_the_ID();
+                
+                // Get product meta fields (matching single-product.php)
+                $price = get_post_meta($product_id, 'product_price', true);
+                $sale_price = get_post_meta($product_id, 'product_sale_price', true);
+                $badge_text = get_post_meta($product_id, 'product_badge', true);
+                $badge_color = get_post_meta($product_id, 'product_badge_color', true);
+                $trial_link = get_post_meta($product_id, 'product_trial_url', true);
+                $is_featured = get_post_meta($product_id, 'product_featured', true);
+                
+                // Default badge color
+                if (empty($badge_color)) {
+                    $badge_color = 'bg-red-500';
+                }
+                
+                // Format price display
+                $price_display = '';
+                if ($sale_price) {
+                    $price_display = number_format((int)$sale_price, 0, ',', '.') . 'đ';
+                } elseif ($price) {
+                    $price_display = number_format((int)$price, 0, ',', '.') . 'đ';
+                }
+                
+                // Is this the last (combo) product?
+                $is_combo = ($index === $total - 1 && $total > 1);
+            ?>
+            <div class="modern-card p-6 flex flex-col items-center<?php echo $is_combo ? ' ring-2 ring-accent/20' : ''; ?>">
                 <div class="relative w-full aspect-[3/4] mb-6 overflow-hidden rounded-xl bg-slate-50">
-                    <img alt="Simple Facebook" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBSyCmVjQUZ6CfsH8v02FwaHLE-yP5JtPAm6scnBIeitWZctO1L-NwpJpqnLLiEsRB43HyVFGpeM4QHLO03WOIkAD_oXpLxrp3IJBXhic899ZvtHtArgWonRfFmhBjF7qQxs1B4TXGeqF6EGHmJCAC7HC-SNfqF-l047nqzW79CT0qWTOEWAxBVBTxNw8iFjXZJ1zCGSQVf_2VU4j7mGFeVxi5jWYQoXPLiJ75IVuYJZGuuN21HlB3STo-teqK7t7BsvLzxsvqaCU"/>
-                    <span class="absolute top-4 left-4 bg-red-500 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider"><?php esc_html_e('Bán chạy', 'sd-automation'); ?></span>
+                    <?php if (has_post_thumbnail()) : ?>
+                        <?php the_post_thumbnail('sd-product', array(
+                            'class' => 'w-full h-full object-contain',
+                            'loading' => 'lazy',
+                            'alt' => get_the_title(),
+                        )); ?>
+                    <?php else : ?>
+                        <div class="w-full h-full flex items-center justify-center text-slate-300">
+                            <span class="material-symbols-outlined text-6xl">inventory_2</span>
+                        </div>
+                    <?php endif; ?>
+                    
+                    <?php if ($badge_text) : ?>
+                    <span class="absolute top-4 left-4 <?php echo esc_attr($badge_color); ?> text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider">
+                        <?php echo esc_html($badge_text); ?>
+                    </span>
+                    <?php endif; ?>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-2">Simple Facebook</h3>
-                <p class="text-primary font-extrabold text-base mb-6">2.500.000đ / Năm</p>
+                
+                <h3 class="text-lg font-bold text-slate-800 mb-2 text-center leading-tight">
+                    <?php the_title(); ?>
+                </h3>
+                
+                <?php if ($price_display) : ?>
+                <p class="<?php echo $is_combo ? 'text-accent' : 'text-primary'; ?> font-extrabold text-base mb-6">
+                    <?php echo esc_html($price_display); ?>
+                </p>
+                <?php endif; ?>
+                
                 <div class="flex flex-col w-full gap-2">
-                    <button class="modern-button bg-primary text-white text-xs py-2.5"><?php esc_html_e('Xem chi tiết', 'sd-automation'); ?></button>
-                    <button class="modern-button bg-soft-blue text-primary border border-primary/10 text-xs py-2.5"><?php esc_html_e('Tải dùng thử', 'sd-automation'); ?></button>
+                    <a href="<?php the_permalink(); ?>" 
+                       class="modern-button <?php echo $is_combo ? 'bg-accent' : 'bg-primary'; ?> text-white text-xs py-2.5 text-center">
+                        <?php echo $is_combo ? esc_html__('Sở hữu ngay', 'sd-automation') : esc_html__('Xem chi tiết', 'sd-automation'); ?>
+                    </a>
+                    
+                    <?php if ($trial_link) : ?>
+                    <a href="<?php echo esc_url($trial_link); ?>" 
+                       class="modern-button <?php echo $is_combo ? 'bg-orange-50 text-accent border border-accent/10' : 'bg-soft-blue text-primary border border-primary/10'; ?> text-xs py-2.5 text-center">
+                        <?php echo $is_combo ? esc_html__('Tư vấn lộ trình', 'sd-automation') : esc_html__('Tải dùng thử', 'sd-automation'); ?>
+                    </a>
+                    <?php else : ?>
+                    <a href="<?php the_permalink(); ?>#contact" 
+                       class="modern-button <?php echo $is_combo ? 'bg-orange-50 text-accent border border-accent/10' : 'bg-soft-blue text-primary border border-primary/10'; ?> text-xs py-2.5 text-center">
+                        <?php echo $is_combo ? esc_html__('Tư vấn lộ trình', 'sd-automation') : esc_html__('Liên hệ tư vấn', 'sd-automation'); ?>
+                    </a>
+                    <?php endif; ?>
                 </div>
             </div>
-
-            <!-- Product 2: Simple Tikdown -->
-            <div class="modern-card p-6 flex flex-col items-center">
-                <div class="relative w-full aspect-[3/4] mb-6 overflow-hidden rounded-xl bg-slate-50">
-                    <img alt="Simple Tikdown" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiMqp4pra7oirmqZdsp9LiPgeG8zszFW6Ft-ateTvMT1W6jVdPxefh9BtdQ17QjmFzROo0aZZ2mGXv1IU6YIHtjopjjkqfHxvxu0ZwUCsE7t0Sm6ujxtOZ4JkcGrZ_-s-duStN65u0QtALWSpotW_Q6UXNbRCQ_Db5xpBkvFblyVAerk4OWaEMv_EJL_I8Kq3Gc7-Dmwmy1k_Ux46mOSa6HIExXdXrr6G4r6f1GyuYTIF-idUGsawb1Y5YdepOn1Zk_2ZYVker5eo"/>
-                    <span class="absolute top-4 left-4 bg-blue-500 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider"><?php esc_html_e('Hỗ trợ tốt', 'sd-automation'); ?></span>
-                </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-2">Simple Tikdown</h3>
-                <p class="text-primary font-extrabold text-base mb-6">3.500.000đ / Năm</p>
-                <div class="flex flex-col w-full gap-2">
-                    <button class="modern-button bg-primary text-white text-xs py-2.5"><?php esc_html_e('Xem chi tiết', 'sd-automation'); ?></button>
-                    <button class="modern-button bg-soft-blue text-primary border border-primary/10 text-xs py-2.5"><?php esc_html_e('Tải dùng thử', 'sd-automation'); ?></button>
-                </div>
-            </div>
-
-            <!-- Product 3: Simple Zalo -->
-            <div class="modern-card p-6 flex flex-col items-center">
-                <div class="relative w-full aspect-[3/4] mb-6 overflow-hidden rounded-xl bg-slate-50">
-                    <img alt="Simple Zalo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc61SI8QNQV10tXcpUgwh2kFV9lctZULYp2qn-HZfZyQjPMOrRLrB5jRHa_PjJZJNpigcq1H-3eDwxWWnqHuOvsUF5_Ynqx4WmJyPv0GARtrWc54DsqgkPPaXHc6LVsAIGIm1EcnKUn5NJQB3KrO7sg45KFChPWi3J0Yqsw2Qk3EyIWGVOe2oFQCLvwqdub0R0wE_KH0pl02zKfQx9fUECR2lo-ZU4NV67aEzZAVMuHtlfhtBxkvSMLwaNEke9o5wB55NRueRDx84"/>
-                </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-2">Simple Zalo</h3>
-                <p class="text-primary font-extrabold text-base mb-6">2.500.000đ / Năm</p>
-                <div class="flex flex-col w-full gap-2">
-                    <button class="modern-button bg-primary text-white text-xs py-2.5"><?php esc_html_e('Xem chi tiết', 'sd-automation'); ?></button>
-                    <button class="modern-button bg-soft-blue text-primary border border-primary/10 text-xs py-2.5"><?php esc_html_e('Tải dùng thử', 'sd-automation'); ?></button>
-                </div>
-            </div>
-
-            <!-- Product 4: Combo All-in-One -->
-            <div class="modern-card p-6 flex flex-col items-center ring-2 ring-accent/20">
-                <div class="relative w-full aspect-[3/4] mb-6 overflow-hidden rounded-xl bg-slate-50">
-                    <img alt="Combo Ai Nexts" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCZi77EwwyG4ttjgfyrJ6YtMym0whSlCvIaTe9r6q87IZDz-YRdGbqHlaol8s2xFiNziWwix7_r5xpzgx0jRyWjcQVvtosETc5yHijBgTTUujCuRLkt13dhyIAAcQ80CSVzSu2O4cF4MEVV2l_dWSIXpCjR3xdXL5hNs-S4TXPVqaC6n6fi19AHefyNlqfnDZAvVmIpkx6gGyyMs-8WOVPHynx4JOwv9au5Z_wfeNViYm7xQwzkaaUDzlAIGbnPhav_O3GLaMSqtg"/>
-                    <span class="absolute top-4 left-4 bg-accent text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider"><?php esc_html_e('Tiết kiệm 40%', 'sd-automation'); ?></span>
-                </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-2 text-center leading-tight">Combo All-in-One</h3>
-                <p class="text-accent font-extrabold text-base mb-6">12.000.000đ / Năm</p>
-                <div class="flex flex-col w-full gap-2">
-                    <button class="modern-button bg-accent text-white text-xs py-2.5"><?php esc_html_e('Sở hữu ngay', 'sd-automation'); ?></button>
-                    <button class="modern-button bg-orange-50 text-accent border border-accent/10 text-xs py-2.5"><?php esc_html_e('Tư vấn lộ trình', 'sd-automation'); ?></button>
-                </div>
-            </div>
+            <?php 
+            $index++;
+            endwhile; 
+            wp_reset_postdata();
+            ?>
         </div>
     </div>
 </section>

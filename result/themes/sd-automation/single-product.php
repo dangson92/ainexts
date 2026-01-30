@@ -93,41 +93,45 @@ $product_badge = get_post_meta(get_the_ID(), 'product_badge', true);
                         <?php endif; ?>
                     </div>
 
-                    <!-- Short Description -->
+                    <!-- Short Description (use excerpt) -->
+                    <?php if (has_excerpt()) : ?>
                     <div class="product-excerpt text-lg text-muted mb-8">
                         <?php the_excerpt(); ?>
                     </div>
+                    <?php endif; ?>
 
                     <!-- Features Checklist -->
+                    <?php 
+                    $features = get_post_meta(get_the_ID(), 'product_features', true);
+                    // Default features if none set
+                    if (empty($features)) {
+                        $features = array(
+                            array('icon' => 'verified', 'title' => esc_html__('Giao diện thân thiện', 'sd-automation'), 'description' => esc_html__('Dễ sử dụng cho mọi người', 'sd-automation')),
+                            array('icon' => 'sync', 'title' => esc_html__('Cập nhật miễn phí', 'sd-automation'), 'description' => esc_html__('Trọn đời khi mua license', 'sd-automation')),
+                            array('icon' => 'support_agent', 'title' => esc_html__('Hỗ trợ 24/7', 'sd-automation'), 'description' => esc_html__('Đội ngũ kỹ thuật luôn sẵn sàng', 'sd-automation')),
+                            array('icon' => 'security', 'title' => esc_html__('Bảo mật cao', 'sd-automation'), 'description' => esc_html__('An toàn dữ liệu tuyệt đối', 'sd-automation')),
+                        );
+                    }
+                    if (!empty($features)) :
+                    ?>
                     <div class="product-features mb-8">
                         <h3 class="text-lg font-bold mb-4"><?php esc_html_e('Tính năng nổi bật:', 'sd-automation'); ?></h3>
                         <ul class="features-list space-y-3">
+                            <?php foreach ($features as $feature) : 
+                                // Support both old (string) and new (array) format
+                                $icon = is_array($feature) ? ($feature['icon'] ?? 'check_circle') : 'check_circle';
+                                $title = is_array($feature) ? ($feature['title'] ?? $feature) : $feature;
+                            ?>
                             <li class="feature-item flex items-center gap-3">
                                 <span class="feature-icon w-6 h-6 rounded-full bg-success flex items-center justify-center">
-                                    <span class="material-symbols-outlined text-white text-sm">check</span>
+                                    <span class="material-symbols-outlined text-white text-sm"><?php echo esc_html($icon); ?></span>
                                 </span>
-                                <span><?php esc_html_e('Giao diện thân thiện, dễ sử dụng', 'sd-automation'); ?></span>
+                                <span><?php echo esc_html($title); ?></span>
                             </li>
-                            <li class="feature-item flex items-center gap-3">
-                                <span class="feature-icon w-6 h-6 rounded-full bg-success flex items-center justify-center">
-                                    <span class="material-symbols-outlined text-white text-sm">check</span>
-                                </span>
-                                <span><?php esc_html_e('Cập nhật miễn phí trọn đời', 'sd-automation'); ?></span>
-                            </li>
-                            <li class="feature-item flex items-center gap-3">
-                                <span class="feature-icon w-6 h-6 rounded-full bg-success flex items-center justify-center">
-                                    <span class="material-symbols-outlined text-white text-sm">check</span>
-                                </span>
-                                <span><?php esc_html_e('Hỗ trợ kỹ thuật 24/7', 'sd-automation'); ?></span>
-                            </li>
-                            <li class="feature-item flex items-center gap-3">
-                                <span class="feature-icon w-6 h-6 rounded-full bg-success flex items-center justify-center">
-                                    <span class="material-symbols-outlined text-white text-sm">check</span>
-                                </span>
-                                <span><?php esc_html_e('Bảo mật cao, an toàn dữ liệu', 'sd-automation'); ?></span>
-                            </li>
+                            <?php endforeach; ?>
                         </ul>
                     </div>
+                    <?php endif; ?>
 
                     <!-- Action Buttons -->
                     <div class="product-actions flex gap-4 mb-8">
@@ -190,14 +194,38 @@ $product_badge = get_post_meta(get_the_ID(), 'product_badge', true);
                 <!-- Guide Tab -->
                 <div class="tab-panel hidden" id="tab-guide">
                     <div class="guide-content prose">
+                        <?php 
+                        $guide_content = get_post_meta(get_the_ID(), 'product_guide', true);
+                        if ($guide_content) :
+                            echo wp_kses_post($guide_content);
+                        else :
+                        ?>
                         <h2><?php esc_html_e('Hướng dẫn cài đặt và sử dụng', 'sd-automation'); ?></h2>
-                        <p><?php esc_html_e('Nội dung hướng dẫn sẽ được hiển thị tại đây.', 'sd-automation'); ?></p>
+                        <p><?php esc_html_e('Nội dung hướng dẫn sẽ được cập nhật sớm.', 'sd-automation'); ?></p>
+                        <?php endif; ?>
                     </div>
                 </div>
 
                 <!-- FAQ Tab -->
                 <div class="tab-panel hidden" id="tab-faq">
                     <div class="faq-content">
+                        <?php 
+                        $faqs = get_post_meta(get_the_ID(), 'product_faqs', true);
+                        if (!empty($faqs) && is_array($faqs)) :
+                            foreach ($faqs as $faq) :
+                                if (!empty($faq['question'])) :
+                        ?>
+                        <div class="faq-item modern-card p-6 mb-4">
+                            <h3 class="faq-question font-bold mb-3"><?php echo esc_html($faq['question']); ?></h3>
+                            <?php if (!empty($faq['answer'])) : ?>
+                            <p class="faq-answer text-muted"><?php echo wp_kses_post($faq['answer']); ?></p>
+                            <?php endif; ?>
+                        </div>
+                        <?php 
+                                endif;
+                            endforeach;
+                        else :
+                        ?>
                         <div class="faq-item modern-card p-6 mb-4">
                             <h3 class="faq-question font-bold mb-3"><?php esc_html_e('Phần mềm có hỗ trợ đa tài khoản không?', 'sd-automation'); ?></h3>
                             <p class="faq-answer text-muted"><?php esc_html_e('Có, phần mềm hỗ trợ quản lý và vận hành đồng thời nhiều tài khoản khác nhau.', 'sd-automation'); ?></p>
@@ -206,6 +234,7 @@ $product_badge = get_post_meta(get_the_ID(), 'product_badge', true);
                             <h3 class="faq-question font-bold mb-3"><?php esc_html_e('Tôi có được hỗ trợ sau khi mua không?', 'sd-automation'); ?></h3>
                             <p class="faq-answer text-muted"><?php esc_html_e('Có, đội ngũ kỹ thuật của chúng tôi hỗ trợ 24/7 qua chat, email và điện thoại.', 'sd-automation'); ?></p>
                         </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

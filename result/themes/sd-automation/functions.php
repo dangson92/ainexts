@@ -39,3 +39,13 @@ require_once SD_THEME_DIR . '/inc/customizer.php';
  */
 require_once SD_THEME_DIR . '/inc/custom-post-types.php';
 
+/**
+ * Include Product Meta Boxes
+ */
+require_once SD_THEME_DIR . '/inc/product-meta.php';
+
+/**
+ * Disable Gutenberg Editor
+ */
+require_once SD_THEME_DIR . '/inc/disable-gutenberg.php';
+

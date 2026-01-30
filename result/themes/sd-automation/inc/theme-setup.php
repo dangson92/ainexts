@@ -188,9 +188,9 @@ function sd_automation_body_classes($classes) {
         $classes[] = 'single-post-layout';
     }
 
-    // Add class for archive pages
+    // Add class for archive pages (only marker class, layout handled by inner container)
     if (is_archive() || is_home()) {
-        $classes[] = 'archive-layout';
+        $classes[] = 'archive-page';
     }
 
     // Add smooth scroll class

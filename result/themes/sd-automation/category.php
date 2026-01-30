@@ -34,13 +34,18 @@ $category = get_queried_object();
     <!-- Posts Container -->
     <section class="posts-section section-padding">
         <div class="content-container">
-            <div class="archive-layout grid grid-cols-12 gap-12">
+            <div class="archive-layout grid grid-cols-1 lg:grid-cols-12 gap-8">
                 
+                <!-- Sidebar -->
+                <aside class="archive-sidebar lg:col-span-3 order-2 lg:order-1">
+                    <?php get_sidebar('archive'); ?>
+                </aside>
+
                 <!-- Main Content -->
-                <main class="archive-main col-span-8">
+                <main class="archive-main lg:col-span-9 order-1 lg:order-2">
                     <?php if (have_posts()) : ?>
                     
-                    <div class="posts-grid grid grid-cols-2 gap-8 mb-12">
+                    <div class="posts-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                         <?php
                         while (have_posts()) :
                             the_post();
@@ -55,11 +60,6 @@ $category = get_queried_object();
                         <?php get_template_part('template-parts/content/content', 'none'); ?>
                     <?php endif; ?>
                 </main>
-
-                <!-- Sidebar -->
-                <aside class="archive-sidebar col-span-4">
-                    <?php get_sidebar('archive'); ?>
-                </aside>
 
             </div>
         </div>
