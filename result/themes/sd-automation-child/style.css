@@ -1,0 +1,52 @@
+/*
+Theme Name: SD Automation Child
+Theme URI: https://sdautomation.vn
+Description: Child theme for SD Automation - Use this theme for customizations without modifying the parent theme.
+Author: SD Automation Team
+Author URI: https://sdautomation.vn
+Template: sd-automation
+Version: 1.0.0
+Requires at least: 5.9
+Tested up to: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: sd-automation-child
+Tags: child-theme
+*/
+
+/**
+ * Custom styles for SD Automation Child Theme
+ * 
+ * Add your customizations below.
+ * All parent theme styles are automatically inherited.
+ */
+
+/* ==========================================================================
+   Example Customizations
+   ========================================================================== */
+
+/*
+ * Override primary color:
+ * :root {
+ *     --color-primary: #your-color;
+ * }
+ */
+
+/*
+ * Custom header adjustments:
+ * .site-header {
+ *     // your styles
+ * }
+ */
+
+/*
+ * Custom button styles:
+ * .modern-button.btn-custom {
+ *     background-color: var(--color-accent);
+ * }
+ */
+
+/* ==========================================================================
+   Your Custom Styles Start Here
+   ========================================================================== */

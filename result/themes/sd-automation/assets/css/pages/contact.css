@@ -1,0 +1,128 @@
+/**
+ * Contact Page Styles
+ *
+ * @package SD_Automation
+ */
+
+/* Contact Hero */
+.contact-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-navy-dark) 100%);
+}
+
+/* Contact Grid */
+.contact-grid {
+    align-items: flex-start;
+}
+
+/* Info Cards */
+.info-cards .info-card {
+    transition: all var(--transition-normal);
+}
+
+.info-cards .info-card:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.info-icon {
+    flex-shrink: 0;
+}
+
+/* Contact Form */
+.contact-form-wrapper .modern-card {
+    position: sticky;
+    top: 100px;
+}
+
+.contact-form .form-group {
+    margin-bottom: var(--spacing-6);
+}
+
+.contact-form .form-label {
+    display: block;
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-2);
+}
+
+.contact-form .form-input,
+.contact-form .form-select,
+.contact-form textarea {
+    width: 100%;
+    padding: var(--spacing-4);
+    border: 2px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-base);
+    transition: all var(--transition-fast);
+}
+
+.contact-form .form-input:focus,
+.contact-form .form-select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.1);
+}
+
+.contact-form .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-6);
+}
+
+/* Map Section */
+.contact-map {
+    border-top: 1px solid var(--color-border-light);
+}
+
+.map-wrapper {
+    width: 100%;
+}
+
+.map-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Social Links */
+.contact-social .social-links {
+    display: flex;
+    gap: var(--spacing-3);
+}
+
+.contact-social .social-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-soft-blue);
+    border-radius: var(--radius-lg);
+    color: var(--color-primary);
+    transition: all var(--transition-fast);
+}
+
+.contact-social .social-icon:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-wrapper .modern-card {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .contact-form .form-row {
+        grid-template-columns: 1fr;
+    }
+}

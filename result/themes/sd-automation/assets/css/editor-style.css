@@ -1,0 +1,158 @@
+/**
+ * Editor Styles
+ *
+ * @package SD_Automation
+ */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Editor Wrapper */
+.editor-styles-wrapper {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #1e293b;
+}
+
+/* Headings */
+.editor-styles-wrapper h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+.editor-styles-wrapper h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+.editor-styles-wrapper h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 1.25em;
+    margin-bottom: 0.5em;
+}
+
+.editor-styles-wrapper h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+}
+
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+}
+
+/* Paragraphs */
+.editor-styles-wrapper p {
+    margin-bottom: 1.5em;
+}
+
+/* Links */
+.editor-styles-wrapper a {
+    color: #ff6600;
+    text-decoration: underline;
+}
+
+.editor-styles-wrapper a:hover {
+    color: #003366;
+}
+
+/* Lists */
+.editor-styles-wrapper ul,
+.editor-styles-wrapper ol {
+    margin-bottom: 1.5em;
+    padding-left: 2em;
+}
+
+.editor-styles-wrapper li {
+    margin-bottom: 0.5em;
+}
+
+/* Blockquote */
+.editor-styles-wrapper blockquote {
+    margin: 2em 0;
+    padding: 1.5em 2em;
+    background-color: #f0f7ff;
+    border-left: 4px solid #ff6600;
+    border-radius: 0 16px 16px 0;
+    font-style: italic;
+    color: #003366;
+}
+
+/* Images */
+.editor-styles-wrapper img {
+    border-radius: 16px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Code */
+.editor-styles-wrapper code {
+    background-color: #f1f5f9;
+    padding: 0.125em 0.375em;
+    border-radius: 4px;
+    font-size: 0.875em;
+}
+
+.editor-styles-wrapper pre {
+    background-color: #0a192f;
+    color: #f8fafc;
+    padding: 1.5em;
+    border-radius: 16px;
+    overflow-x: auto;
+    margin: 1.5em 0;
+}
+
+/* Tables */
+.editor-styles-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+}
+
+.editor-styles-wrapper th,
+.editor-styles-wrapper td {
+    padding: 0.75em 1em;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.editor-styles-wrapper th {
+    background-color: #f8fafc;
+    font-weight: 600;
+}
+
+/* Buttons */
+.editor-styles-wrapper .wp-block-button__link {
+    background-color: #003366;
+    color: #ffffff;
+    padding: 0.75em 1.5em;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.editor-styles-wrapper .wp-block-button__link:hover {
+    background-color: #0a192f;
+}
+
+.editor-styles-wrapper .is-style-outline .wp-block-button__link {
+    background-color: transparent;
+    color: #003366;
+    border: 2px solid #003366;
+}

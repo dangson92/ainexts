@@ -1,0 +1,139 @@
+/**
+ * Single Product Styles
+ *
+ * @package SD_Automation
+ */
+
+/* Product Gallery */
+.product-gallery {
+    position: sticky;
+    top: 100px;
+}
+
+.gallery-main {
+    aspect-ratio: 1;
+}
+
+.gallery-thumbs .thumb-item {
+    aspect-ratio: 1;
+    transition: all var(--transition-fast);
+}
+
+.gallery-thumbs .thumb-item:hover,
+.gallery-thumbs .thumb-item.active {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Product Info */
+.product-rating .star-rating {
+    display: flex;
+    gap: 2px;
+}
+
+.product-price .price-old {
+    text-decoration: line-through;
+}
+
+/* Features Checklist */
+.features-list .feature-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.features-list .feature-icon {
+    flex-shrink: 0;
+}
+
+/* Trust Badges */
+.trust-badges .trust-badge {
+    transition: all var(--transition-fast);
+}
+
+.trust-badges .trust-badge:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Product Tabs */
+.tabs-nav {
+    border-bottom: 2px solid var(--color-border-light);
+    padding-bottom: var(--spacing-4);
+}
+
+.tab-btn {
+    opacity: 0.7;
+    transition: all var(--transition-fast);
+}
+
+.tab-btn.active {
+    opacity: 1;
+}
+
+.tab-panel {
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-panel.hidden {
+    display: none;
+}
+
+/* FAQ Items */
+.faq-item {
+    border: 1px solid var(--color-border-light);
+}
+
+.faq-question {
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.faq-question:hover {
+    color: var(--color-primary);
+}
+
+.faq-icon {
+    transition: transform var(--transition-fast);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-gallery {
+        position: static;
+    }
+
+    .gallery-thumbs {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .product-title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .product-price .price-current {
+        font-size: var(--font-size-2xl);
+    }
+
+    .product-actions {
+        flex-direction: column;
+    }
+
+    .trust-badges {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-thumbs {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .tabs-nav {
+        flex-wrap: wrap;
+    }
+}

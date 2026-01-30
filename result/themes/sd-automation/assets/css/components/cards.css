@@ -1,0 +1,209 @@
+/**
+ * Cards Component Styles
+ *
+ * @package SD_Automation
+ */
+
+/* Base Card */
+.modern-card {
+    background-color: var(--color-bg-white);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+}
+
+.modern-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+/* Hover Lift Effect */
+.hover-lift {
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+    box-shadow: var(--shadow-xl);
+}
+
+/* Card Post */
+.card-post {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-post .card-thumbnail {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+}
+
+.card-post .card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-post .card-category {
+    position: absolute;
+    top: var(--spacing-4);
+    left: var(--spacing-4);
+    z-index: 1;
+}
+
+.card-post .card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-post .card-title-link {
+    color: var(--color-text);
+    transition: color var(--transition-fast);
+}
+
+.card-post .card-title-link:hover {
+    color: var(--color-accent);
+}
+
+.card-post .card-link {
+    margin-top: auto;
+}
+
+/* Card Product */
+.card-product .card-image {
+    height: 280px;
+    object-fit: cover;
+}
+
+.card-product .product-badge {
+    position: absolute;
+    top: var(--spacing-4);
+    left: var(--spacing-4);
+}
+
+.card-product .product-price {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-extrabold);
+}
+
+.card-product .card-actions {
+    display: flex;
+    gap: var(--spacing-3);
+}
+
+/* Card Review */
+.card-review {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-review .review-content {
+    flex: 1;
+    font-style: italic;
+    color: var(--color-text);
+}
+
+.card-review .review-author {
+    margin-top: auto;
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.card-review .author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Featured Card */
+.card-featured {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-featured .card-image {
+    height: 400px;
+    object-fit: cover;
+}
+
+.card-featured .card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--spacing-8);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: var(--color-text-inverse);
+}
+
+/* Horizontal Card */
+.card-horizontal {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+}
+
+.card-horizontal .card-thumbnail {
+    border-radius: var(--radius-2xl) 0 0 var(--radius-2xl);
+}
+
+.card-horizontal .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Card Image Placeholder */
+.card-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-soft-blue);
+}
+
+/* Badge */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    padding: var(--spacing-1) var(--spacing-3);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-primary {
+    background-color: var(--color-soft-blue);
+    color: var(--color-primary);
+}
+
+.badge-accent {
+    background-color: var(--color-accent);
+    color: var(--color-text-inverse);
+}
+
+.badge-success {
+    background-color: var(--color-success);
+    color: var(--color-text-inverse);
+}
+
+.badge-warning {
+    background-color: var(--color-warning);
+    color: var(--color-text);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-horizontal {
+        grid-template-columns: 1fr;
+    }
+
+    .card-horizontal .card-thumbnail {
+        border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+    }
+
+    .card-horizontal .card-image {
+        height: 200px;
+    }
+}

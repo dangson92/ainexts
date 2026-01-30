@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SD Automation - Trạng thái Mega Menu Sản Phẩm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#003366",
+                        "accent": "#ff6600",
+                        "navy-dark": "#0a192f",
+                        "soft-blue": "#f0f7ff",
+                        "soft-grey": "#f8fafc",
+                    },
+                    fontFamily: {
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "modern": "16px",
+                        "mega": "20px",
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .content-container {
+            @apply max-w-[1280px] mx-auto px-12;
+        }
+        .mega-menu-shadow {
+            box-shadow: 0 10px 40px -10px rgba(0, 51, 102, 0.15), 0 0 20px rgba(0, 51, 102, 0.05);
+        }
+        .dimmed-overlay {
+            @apply fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-40;
+        }
+    </style>
+</head>
+<body class="bg-white font-sans text-[#1e293b] antialiased overflow-hidden">
+<div class="dimmed-overlay"></div>
+<header class="relative z-50 w-full border-b border-gray-100 bg-white">
+<div class="content-container flex items-center justify-between py-4">
+<div class="flex items-center gap-3">
+<div class="size-11 bg-primary rounded-modern flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl">precision_manufacturing</span>
+</div>
+<h2 class="text-primary text-2xl font-extrabold tracking-tight uppercase">SD <span class="text-accent">Automation</span></h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors" href="#">Trang chủ</a>
+<div class="relative py-4">
+<a class="text-sm font-bold text-primary transition-colors flex items-center gap-1 cursor-pointer border-b-2 border-primary pb-1" href="#products">
+                        Sản phẩm
+                        <span class="material-symbols-outlined text-sm">expand_less</span>
+</a>
+</div>
+<a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors" href="#benefits">Lợi ích</a>
+<a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors" href="#reviews">Đánh giá</a>
+<a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors" href="#consultation">Tư vấn 1:1</a>
+</nav>
+<div class="flex gap-4">
+<button class="rounded-modern px-6 py-3 font-bold bg-primary text-white shadow-lg shadow-primary/10">
+                    Liên hệ ngay
+                </button>
+</div>
+</div>
+<div class="absolute top-full left-0 w-full flex justify-center px-4">
+<div class="content-container w-full">
+<div class="bg-white rounded-mega mega-menu-shadow border border-gray-100 overflow-hidden flex flex-col md:flex-row min-h-[480px]">
+<div class="flex-1 p-10 bg-white">
+<div class="mb-8">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Danh mục phần mềm</h3>
+<div class="h-1 w-12 bg-primary rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="group cursor-pointer">
+<div class="flex items-start gap-4 p-4 rounded-xl hover:bg-soft-blue transition-colors">
+<div class="size-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-3xl">social_leaderboard</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 group-hover:text-primary flex items-center gap-2">
+                                            Facebook Marketing
+                                            <span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</h4>
+<p class="text-sm text-slate-500 mt-1">Tự động kết bạn, tương tác, quét UID và chạy quảng cáo tối ưu.</p>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="flex items-start gap-4 p-4 rounded-xl hover:bg-soft-blue transition-colors">
+<div class="size-12 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-3xl">chat</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 group-hover:text-primary flex items-center gap-2">
+                                            Zalo Automation
+                                            <span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</h4>
+<p class="text-sm text-slate-500 mt-1">Chăm sóc khách hàng tự động, gửi tin nhắn hàng loạt trên Zalo.</p>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="flex items-start gap-4 p-4 rounded-xl hover:bg-soft-blue transition-colors">
+<div class="size-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-3xl">movie</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 group-hover:text-primary flex items-center gap-2">
+                                            TikTok Tools
+                                            <span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</h4>
+<p class="text-sm text-slate-500 mt-1">Tải video hàng loạt không logo, tăng tương tác và follow tự động.</p>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="flex items-start gap-4 p-4 rounded-xl hover:bg-soft-blue transition-colors">
+<div class="size-12 rounded-xl bg-orange-50 text-accent flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-3xl">grid_view</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 group-hover:text-primary flex items-center gap-2">
+                                            Công cụ hỗ trợ khác
+                                            <span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</h4>
+<p class="text-sm text-slate-500 mt-1">Tổng hợp các công cụ hỗ trợ bán hàng online chuyên sâu.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full md:w-[400px] bg-slate-50 p-10 flex flex-col items-center border-l border-gray-100">
+<div class="relative w-full aspect-square mb-6 bg-white rounded-2xl p-4 shadow-sm">
+<img alt="Simple Facebook Pro" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBSyCmVjQUZ6CfsH8v02FwaHLE-yP5JtPAm6scnBIeitWZctO1L-NwpJpqnLLiEsRB43HyVFGpeM4QHLO03WOIkAD_oXpLxrp3IJBXhic899ZvtHtArgWonRfFmhBjF7qQxs1B4TXGeqF6EGHmJCAC7HC-SNfqF-l047nqzW79CT0qWTOEWAxBVBTxNw8iFjXZJ1zCGSQVf_2VU4j7mGFeVxi5jWYQoXPLiJ75IVuYJZGuuN21HlB3STo-teqK7t7BsvLzxsvqaCU"/>
+<div class="absolute -top-3 -right-3 bg-red-500 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg uppercase">Hot</div>
+</div>
+<div class="text-center w-full">
+<h3 class="text-2xl font-extrabold text-primary mb-3">Simple Facebook Pro</h3>
+<ul class="space-y-2 mb-8 inline-block text-left">
+<li class="flex items-center gap-2 text-sm text-slate-600">
+<span class="material-symbols-outlined text-green-500 text-base">check_circle</span>
+                                    Tự động kết bạn theo tệp khách hàng
+                                </li>
+<li class="flex items-center gap-2 text-sm text-slate-600">
+<span class="material-symbols-outlined text-green-500 text-base">check_circle</span>
+                                    Tương tác Profile, Group tự động
+                                </li>
+<li class="flex items-center gap-2 text-sm text-slate-600">
+<span class="material-symbols-outlined text-green-500 text-base">check_circle</span>
+                                    Quản lý hàng trăm nick dễ dàng
+                                </li>
+</ul>
+<button class="w-full rounded-modern px-6 py-4 font-bold bg-accent text-white hover:bg-orange-600 transition-all shadow-lg shadow-accent/20 flex items-center justify-center gap-2">
+                                Dùng thử ngay
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="relative z-0">
+<section class="relative overflow-hidden bg-white pt-20 pb-32">
+<div class="content-container grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="flex flex-col gap-8">
+<div class="inline-flex items-center gap-2 bg-soft-blue text-primary px-4 py-2 rounded-full w-fit">
+<span class="text-xs font-bold uppercase tracking-wider">Nền tảng Automation #1 Việt Nam</span>
+</div>
+<h1 class="text-5xl md:text-6xl font-extrabold leading-[1.1] text-slate-900">
+                        Giải Pháp Marketing <br/><span class="text-primary italic">Đa Kênh</span> Tự Động
+                    </h1>
+<p class="text-xl text-slate-600 leading-relaxed max-w-xl">
+                        Tối ưu hóa quy trình bán hàng, tự động tiếp cận hàng triệu khách hàng mục tiêu trên Facebook, Zalo, TikTok với chi phí 0 đồng.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="rounded-modern px-8 py-4 font-bold bg-accent text-white shadow-xl shadow-accent/20 flex items-center gap-2 text-lg">
+                            Bắt đầu ngay <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="relative">
+<div class="bg-white p-4 rounded-[32px] shadow-2xl border border-slate-100 rotate-1">
+<img alt="SD Automation Platform" class="w-full h-auto rounded-modern object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqB29tVhcnHgfuSG588GaFu1XsASxyFyp3WPBIFMa1QmszptxBSnPar0FJYFbOpKc2HRR1HNYDWeKwzQsoE-Viw_jQbZeG4GRC4tduTKg3ci9fB8K2_CMVUNlB-KJcytjxJ9ZHt4hMkMogpH13VKubiVKcx0dfg5IMHmO4tceyz5Ahl4F8knBnv3ivNNmZ3E7JPASC37HSa0V3-nJVKkaF7cElA_mY6-kf1raRtR5jcvvDqVgLto1SXSiTzQfv1kEywQqpNMcZI7s"/>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-slate-50">
+<div class="content-container">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="bg-white p-8 rounded-modern border border-slate-200 h-64"></div>
+<div class="bg-white p-8 rounded-modern border border-slate-200 h-64"></div>
+<div class="bg-white p-8 rounded-modern border border-slate-200 h-64"></div>
+<div class="bg-white p-8 rounded-modern border border-slate-200 h-64"></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-navy-dark text-white pt-12 pb-12 opacity-50">
+<div class="content-container">
+<p class="text-center text-xs text-slate-500">© 2024 SD Automation Platform. Toàn quyền bảo lưu.</p>
+</div>
+</footer>
+
+</body></html>

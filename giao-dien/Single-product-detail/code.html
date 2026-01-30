@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simple Facebook Pro - SD Automation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#003366",
+                        "accent": "#ff6600",
+                        "navy-dark": "#0a192f",
+                        "soft-blue": "#f0f7ff",
+                        "soft-grey": "#f8fafc",
+                    },
+                    fontFamily: {
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "modern": "16px",
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .modern-card {
+            @apply bg-white rounded-modern border border-gray-100 shadow-sm transition-all duration-300;
+        }
+        .modern-button {
+            @apply rounded-modern px-6 py-3 font-bold transition-all duration-300 active:scale-95;
+        }
+        .section-padding {
+            @apply py-20;
+        }
+        .content-container {
+            @apply max-w-[1280px] mx-auto px-12;
+        }
+        .tab-active {
+            @apply text-primary border-b-2 border-primary;
+        }
+        .tab-inactive {
+            @apply text-slate-400 border-b-2 border-transparent hover:text-slate-600;
+        }
+    </style>
+</head>
+<body class="bg-white font-sans text-[#1e293b] antialiased">
+<header class="sticky top-0 z-50 w-full border-b border-gray-100 bg-white/90 backdrop-blur-md">
+<div class="content-container flex items-center justify-between py-4">
+<div class="flex items-center gap-3">
+<div class="size-11 bg-primary rounded-modern flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl">precision_manufacturing</span>
+</div>
+<h2 class="text-primary text-2xl font-extrabold tracking-tight uppercase">SD <span class="text-accent">Automation</span></h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors" href="#">Trang chủ</a>
+<a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors" href="#products">Sản phẩm</a>
+<a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors" href="#benefits">Lợi ích</a>
+<a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors" href="#reviews">Đánh giá</a>
+<a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors" href="#consultation">Tư vấn 1:1</a>
+</nav>
+<div class="flex gap-4">
+<button class="modern-button bg-primary text-white hover:bg-navy-dark shadow-lg shadow-primary/10">
+                Liên hệ ngay
+            </button>
+</div>
+</div>
+</header>
+<main>
+<section class="section-padding">
+<div class="content-container">
+<nav class="flex mb-8 text-sm font-medium text-slate-400">
+<a class="hover:text-primary" href="#">Sản phẩm</a>
+<span class="mx-2">/</span>
+<span class="text-slate-900">Simple Facebook Pro</span>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+<div class="space-y-6">
+<div class="relative bg-soft-grey rounded-[32px] p-12 border border-slate-100 flex items-center justify-center overflow-hidden">
+<span class="absolute top-6 left-6 bg-red-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg uppercase tracking-wider z-10">Bestseller</span>
+<img alt="Simple Facebook Pro Box" class="w-full max-w-md h-auto drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBSyCmVjQUZ6CfsH8v02FwaHLE-yP5JtPAm6scnBIeitWZctO1L-NwpJpqnLLiEsRB43HyVFGpeM4QHLO03WOIkAD_oXpLxrp3IJBXhic899ZvtHtArgWonRfFmhBjF7qQxs1B4TXGeqF6EGHmJCAC7HC-SNfqF-l047nqzW79CT0qWTOEWAxBVBTxNw8iFjXZJ1zCGSQVf_2VU4j7mGFeVxi5jWYQoXPLiJ75IVuYJZGuuN21HlB3STo-teqK7t7BsvLzxsvqaCU"/>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="aspect-video bg-slate-50 rounded-modern border-2 border-primary overflow-hidden cursor-pointer">
+<img alt="Screenshot 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqB29tVhcnHgfuSG588GaFu1XsASxyFyp3WPBIFMa1QmszptxBSnPar0FJYFbOpKc2HRR1HNYDWeKwzQsoE-Viw_jQbZeG4GRC4tduTKg3ci9fB8K2_CMVUNlB-KJcytjxJ9ZHt4hMkMogpH13VKubiVKcx0dfg5IMHmO4tceyz5Ahl4F8knBnv3ivNNmZ3E7JPASC37HSa0V3-nJVKkaF7cElA_mY6-kf1raRtR5jcvvDqVgLto1SXSiTzQfv1kEywQqpNMcZI7s"/>
+</div>
+<div class="aspect-video bg-slate-50 rounded-modern border border-slate-100 overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img alt="Screenshot 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqB29tVhcnHgfuSG588GaFu1XsASxyFyp3WPBIFMa1QmszptxBSnPar0FJYFbOpKc2HRR1HNYDWeKwzQsoE-Viw_jQbZeG4GRC4tduTKg3ci9fB8K2_CMVUNlB-KJcytjxJ9ZHt4hMkMogpH13VKubiVKcx0dfg5IMHmO4tceyz5Ahl4F8knBnv3ivNNmZ3E7JPASC37HSa0V3-nJVKkaF7cElA_mY6-kf1raRtR5jcvvDqVgLto1SXSiTzQfv1kEywQqpNMcZI7s"/>
+</div>
+<div class="aspect-video bg-slate-50 rounded-modern border border-slate-100 overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img alt="Screenshot 3" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALzWhP8S8ue3r9XKbz7njUlSvyjp-x3QB4VXe612PyQ3Po7Otzro_yocDsU8pQQ6vBX1bGuGDak0KEK8COKXRsV3h4Vbx7oqOYxbps7-PzBuEToZ4zgG6oFSv8A3nDBvrrFIsgQdDMvLHor-viAhou5UPV7Oi_QfokxOF1D7-VUbhq32Lq_cn_aosDnHMWcKV1h7VtUdrDZKz7FfXfkFifWkvfs3G5Q-ibRs4vWPUC8td2jOxTBRdpfFsml3jLFcTsORrvwbHAXZ8"/>
+</div>
+<div class="aspect-video bg-slate-50 rounded-modern border border-slate-100 overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img alt="Screenshot 4" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfjaqHYTCNvBaJl96DmmzGE0twiVsRcn6cxzQSzPmmvWUbkKGtsQhB3ull7q5jnpnKX4oTjJeIeq1l4-lqazd1BZDUscGuaMRPCV5pXCVntiTJ_WK0fqXY4NTkpXINHRhNMrDYxe3EFNAS359oEb_QbMDiDm1SjiQG3r363s44_yqSXC2vTh8EVq-nCtJ_G7xZceQK9uLzqZvwQc5hDQBMxZeJzU_vpLj-90T_weEwwDmff1AvIFb-SVuClychBeVybzgJNb9Flb0"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col justify-center">
+<h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">Simple Facebook Pro</h1>
+<div class="flex items-center gap-4 mb-6">
+<span class="text-3xl font-black text-primary">2.500.000đ</span>
+<span class="text-lg text-slate-400 font-medium">/ Năm</span>
+<div class="ml-auto flex items-center gap-1 text-orange-400">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-slate-500 text-xs font-bold ml-2">(4.8/5)</span>
+</div>
+</div>
+<div class="space-y-6 mb-10">
+<p class="text-slate-600 leading-relaxed text-lg">
+                            Công cụ hỗ trợ marketing trên Facebook mạnh mẽ nhất hiện nay. Giúp bạn tiếp cận hàng chục ngàn khách hàng tiềm năng mỗi ngày một cách tự động, tối ưu chi phí Ads và tăng tỷ lệ chốt đơn.
+                        </p>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-slate-700 font-medium">
+<span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Tự động kết bạn đúng đối tượng mục tiêu
+                            </li>
+<li class="flex items-center gap-3 text-slate-700 font-medium">
+<span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Nhắn tin chăm sóc khách hàng hàng loạt
+                            </li>
+<li class="flex items-center gap-3 text-slate-700 font-medium">
+<span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Đăng bài tự động lên hàng trăm Group
+                            </li>
+<li class="flex items-center gap-3 text-slate-700 font-medium">
+<span class="material-symbols-outlined text-green-500 text-xl">check_circle</span> Quét data khách hàng từ Profile, Group, Fanpage
+                            </li>
+</ul>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="modern-button bg-accent text-white hover:bg-orange-600 shadow-xl shadow-accent/20 px-10 py-4 text-lg flex-1">
+                            Mua ngay bây giờ
+                        </button>
+<button class="modern-button bg-soft-blue text-primary border border-primary/10 hover:bg-blue-100 px-10 py-4 text-lg flex-1">
+                            Tải bản dùng thử
+                        </button>
+</div>
+<div class="mt-8 pt-8 border-t border-slate-100 flex items-center gap-8 text-slate-400">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">verified_user</span>
+<span class="text-xs font-bold uppercase">Bảo hành trọn đời</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">headset_mic</span>
+<span class="text-xs font-bold uppercase">Hỗ trợ 24/7</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section-padding bg-soft-grey border-t border-slate-100">
+<div class="content-container">
+<div class="flex border-b border-slate-200 mb-12 overflow-x-auto">
+<button class="px-8 py-4 font-bold text-lg tab-active whitespace-nowrap">Tính năng chi tiết</button>
+<button class="px-8 py-4 font-bold text-lg tab-inactive whitespace-nowrap">Hướng dẫn sử dụng</button>
+<button class="px-8 py-4 font-bold text-lg tab-inactive whitespace-nowrap">Câu hỏi thường gặp</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="modern-card p-8 space-y-4">
+<div class="w-12 h-12 bg-primary/10 rounded-modern flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<h4 class="text-xl font-bold text-slate-900">Kết bạn tự động</h4>
+<p class="text-slate-500 text-sm leading-relaxed">Tìm kiếm và gửi lời mời kết bạn theo UID, khu vực, sở thích, giới tính một cách hoàn toàn tự động và an toàn cho tài khoản.</p>
+</div>
+<div class="modern-card p-8 space-y-4">
+<div class="w-12 h-12 bg-primary/10 rounded-modern flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">forum</span>
+</div>
+<h4 class="text-xl font-bold text-slate-900">Inbox thông minh</h4>
+<p class="text-slate-500 text-sm leading-relaxed">Gửi tin nhắn chào mừng, tin nhắn khuyến mãi theo kịch bản có sẵn. Hỗ trợ spin content để tránh bị Facebook đánh dấu spam.</p>
+</div>
+<div class="modern-card p-8 space-y-4">
+<div class="w-12 h-12 bg-primary/10 rounded-modern flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<h4 class="text-xl font-bold text-slate-900">Quản lý Group</h4>
+<p class="text-slate-500 text-sm leading-relaxed">Tự động tham gia nhóm mục tiêu, đăng bài vào group, mời bạn bè vào group riêng của bạn để xây dựng cộng đồng bền vững.</p>
+</div>
+<div class="modern-card p-8 space-y-4">
+<div class="w-12 h-12 bg-primary/10 rounded-modern flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h4 class="text-xl font-bold text-slate-900">Quét Data UID</h4>
+<p class="text-slate-500 text-sm leading-relaxed">Trích xuất danh sách khách hàng từ các fanpage đối thủ, các bài viết viral hoặc thành viên trong các hội nhóm cùng ngành nghề.</p>
+</div>
+<div class="modern-card p-8 space-y-4">
+<div class="w-12 h-12 bg-primary/10 rounded-modern flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">post_add</span>
+</div>
+<h4 class="text-xl font-bold text-slate-900">Đăng bài Profile</h4>
+<p class="text-slate-500 text-sm leading-relaxed">Lên lịch đăng bài tự động trên nhiều tài khoản cùng lúc. Giúp duy trì tương tác và xây dựng thương hiệu cá nhân uy tín.</p>
+</div>
+<div class="modern-card p-8 space-y-4">
+<div class="w-12 h-12 bg-primary/10 rounded-modern flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<h4 class="text-xl font-bold text-slate-900">Cơ chế an toàn</h4>
+<p class="text-slate-500 text-sm leading-relaxed">Sử dụng công nghệ giả lập hành vi người dùng thật, tự động ngắt kết nối khi có dấu hiệu bất thường từ hệ thống Facebook.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section-padding bg-white" id="reviews">
+<div class="content-container">
+<div class="text-center mb-16 space-y-4">
+<div class="text-accent font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-2">
+<span class="w-8 h-[2px] bg-accent"></span> Ý kiến người dùng <span class="w-8 h-[2px] bg-accent"></span>
+</div>
+<h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">Khách hàng nói gì về chúng tôi?</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-6">
+<div class="md:col-span-2 md:row-span-2 bg-primary rounded-[32px] p-10 text-white flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-6xl text-white/20 mb-6" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<h3 class="text-2xl font-bold mb-6 leading-relaxed">"Phần mềm Simple Facebook của SD Automation thực sự thay đổi cách tôi kinh doanh. Trước đây tốn hàng chục triệu chạy Ads, giờ chỉ cần cắm máy là có khách đều đặn."</h3>
+<div class="flex gap-1 text-accent mb-6">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="flex items-center gap-4 relative z-10">
+<img alt="Avatar" class="w-16 h-16 rounded-full object-cover border-4 border-white/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgEFf8T6ys49CcIJzcqlGlCFey3yqDh1IaR-G2pTZSqWtUI09KNYBG5D72mftJU1VbJpZ02CstnJFP6bTf1PgNHJtGMxxSBYRLK91ZDL5np7VHC1X6XbWZJdIFVcitY0atAxJ-cZkCYCFr_4L1AHI39u3k_zzMV7wL0wXn-9Z2O3TLUg_oYjHvrIMvctx5BHFIp0WRoHocVb2GP5YvwwphORpjIHMOPh7ACvFWm7PF7fOPTI5mzNxyXEI_FxmjXAetrTug90jTJyE"/>
+<div>
+<h4 class="font-bold text-xl flex items-center gap-2">Anh Tuấn Anh <span class="material-symbols-outlined text-blue-400 text-base">verified</span></h4>
+<p class="text-sm text-slate-300">Chủ Shop Thời Trang (TP.HCM)</p>
+</div>
+</div>
+</div>
+<div class="bg-soft-blue rounded-[32px] p-8 border border-primary/5 hover:border-primary/20 transition-all flex flex-col justify-between">
+<p class="text-slate-700 italic font-medium leading-relaxed mb-6">"Hỗ trợ cực kỳ nhiệt tình, tôi không rành công nghệ nhưng được hướng dẫn tận tình qua Ultraview."</p>
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALzWhP8S8ue3r9XKbz7njUlSvyjp-x3QB4VXe612PyQ3Po7Otzro_yocDsU8pQQ6vBX1bGuGDak0KEK8COKXRsV3h4Vbx7oqOYxbps7-PzBuEToZ4zgG6oFSv8A3nDBvrrFIsgQdDMvLHor-viAhou5UPV7Oi_QfokxOF1D7-VUbhq32Lq_cn_aosDnHMWcKV1h7VtUdrDZKz7FfXfkFifWkvfs3G5Q-ibRs4vWPUC8td2jOxTBRdpfFsml3jLFcTsORrvwbHAXZ8"/>
+<div>
+<h4 class="font-bold text-slate-900 text-sm">Chị Thu Thủy</h4>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Kinh Doanh Mỹ Phẩm</p>
+</div>
+</div>
+</div>
+<div class="bg-orange-50 rounded-[32px] p-8 border border-accent/5 hover:border-accent/20 transition-all flex flex-col justify-between">
+<p class="text-slate-700 italic font-medium leading-relaxed mb-6">"Simple Zalo là vũ khí bí mật giúp tôi chăm sóc hàng ngàn khách hàng cũ mà không tốn chi phí nhân sự."</p>
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfjaqHYTCNvBaJl96DmmzGE0twiVsRcn6cxzQSzPmmvWUbkKGtsQhB3ull7q5jnpnKX4oTjJeIeq1l4-lqazd1BZDUscGuaMRPCV5pXCVntiTJ_WK0fqXY4NTkpXINHRhNMrDYxe3EFNAS359oEb_QbMDiDm1SjiQG3r363s44_yqSXC2vTh8EVq-nCtJ_G7xZceQK9uLzqZvwQc5hDQBMxZeJzU_vpLj-90T_weEwwDmff1AvIFb-SVuClychBeVybzgJNb9Flb0"/>
+<div>
+<h4 class="font-bold text-slate-900 text-sm">Trần Hoàng Nam</h4>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Digital Marketer</p>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-[32px] p-8 border border-slate-100 shadow-sm flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center text-green-500 mb-4">
+<span class="material-symbols-outlined text-4xl">verified</span>
+</div>
+<div class="text-2xl font-black text-slate-900">100%</div>
+<p class="text-sm text-slate-500 font-bold uppercase tracking-widest mt-1">Đã được xác minh</p>
+<p class="text-xs text-slate-400 mt-4 leading-relaxed">Tất cả đánh giá đều đến từ những người dùng thật đã sử dụng sản phẩm.</p>
+</div>
+<div class="bg-slate-900 rounded-[32px] p-8 text-white flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2">
+<img alt="U" class="w-8 h-8 rounded-full border-2 border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgEFf8T6ys49CcIJzcqlGlCFey3yqDh1IaR-G2pTZSqWtUI09KNYBG5D72mftJU1VbJpZ02CstnJFP6bTf1PgNHJtGMxxSBYRLK91ZDL5np7VHC1X6XbWZJdIFVcitY0atAxJ-cZkCYCFr_4L1AHI39u3k_zzMV7wL0wXn-9Z2O3TLUg_oYjHvrIMvctx5BHFIp0WRoHocVb2GP5YvwwphORpjIHMOPh7ACvFWm7PF7fOPTI5mzNxyXEI_FxmjXAetrTug90jTJyE"/>
+<img alt="U" class="w-8 h-8 rounded-full border-2 border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALzWhP8S8ue3r9XKbz7njUlSvyjp-x3QB4VXe612PyQ3Po7Otzro_yocDsU8pQQ6vBX1bGuGDak0KEK8COKXRsV3h4Vbx7oqOYxbps7-PzBuEToZ4zgG6oFSv8A3nDBvrrFIsgQdDMvLHor-viAhou5UPV7Oi_QfokxOF1D7-VUbhq32Lq_cn_aosDnHMWcKV1h7VtUdrDZKz7FfXfkFifWkvfs3G5Q-ibRs4vWPUC8td2jOxTBRdpfFsml3jLFcTsORrvwbHAXZ8"/>
+<img alt="U" class="w-8 h-8 rounded-full border-2 border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfjaqHYTCNvBaJl96DmmzGE0twiVsRcn6cxzQSzPmmvWUbkKGtsQhB3ull7q5jnpnKX4oTjJeIeq1l4-lqazd1BZDUscGuaMRPCV5pXCVntiTJ_WK0fqXY4NTkpXINHRhNMrDYxe3EFNAS359oEb_QbMDiDm1SjiQG3r363s44_yqSXC2vTh8EVq-nCtJ_G7xZceQK9uLzqZvwQc5hDQBMxZeJzU_vpLj-90T_weEwwDmff1AvIFb-SVuClychBeVybzgJNb9Flb0"/>
+</div>
+<span class="text-sm font-bold text-slate-400">+10,000 khách</span>
+</div>
+<h4 class="text-lg font-bold mb-2">Đánh giá 4.9/5 sao</h4>
+<p class="text-xs text-slate-400">Dựa trên 12,450 phản hồi từ cộng đồng doanh nghiệp Việt Nam.</p>
+</div>
+</div>
+<div class="mt-20 pt-10 border-t border-slate-100">
+<p class="text-center text-xs font-bold text-slate-400 uppercase tracking-[0.3em] mb-12">Được tin dùng bởi các đối tác hàng đầu</p>
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-30 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="text-2xl font-black text-slate-900">MARKTALENT</div>
+<div class="text-2xl font-black text-slate-900">TECHPRO</div>
+<div class="text-2xl font-black text-slate-900">SHOPPLUS</div>
+<div class="text-2xl font-black text-slate-900">DIGI-ADV</div>
+<div class="text-2xl font-black text-slate-900">AUTOMAX</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section-padding bg-soft-grey" id="consultation">
+<div class="content-container">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-6">
+<div class="inline-flex items-center gap-2 bg-white text-accent px-4 py-2 rounded-full w-fit shadow-sm border border-slate-100">
+<span class="material-symbols-outlined text-sm">support_agent</span>
+<span class="text-xs font-bold uppercase tracking-wider">Hỗ trợ độc quyền</span>
+</div>
+<h2 class="text-4xl font-extrabold text-slate-900">Tư vấn lộ trình 1:1</h2>
+<p class="text-slate-500 text-lg">Đội ngũ kỹ thuật của chúng tôi sẽ giúp bạn cài đặt, hướng dẫn sử dụng và xây dựng kịch bản automation phù hợp nhất với mô hình kinh doanh của bạn.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 font-semibold text-slate-700">
+<span class="material-symbols-outlined text-green-500">check_circle</span> Phân tích mô hình kinh doanh
+                        </li>
+<li class="flex items-center gap-3 font-semibold text-slate-700">
+<span class="material-symbols-outlined text-green-500">check_circle</span> Tối ưu quy trình vận hành
+                        </li>
+<li class="flex items-center gap-3 font-semibold text-slate-700">
+<span class="material-symbols-outlined text-green-500">check_circle</span> Hỗ trợ kỹ thuật trực tiếp qua Ultraview
+                        </li>
+</ul>
+</div>
+<div class="modern-card p-10 bg-white shadow-2xl">
+<h3 class="text-2xl font-bold text-slate-900 mb-6">Đăng ký tư vấn miễn phí</h3>
+<form class="space-y-4">
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-2">Họ và tên</label>
+<input class="w-full rounded-modern border-slate-200 focus:border-primary focus:ring-primary py-3" placeholder="Nguyễn Văn A" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-2">Số điện thoại</label>
+<input class="w-full rounded-modern border-slate-200 focus:border-primary focus:ring-primary py-3" placeholder="09xx xxx xxx" type="tel"/>
+</div>
+<button class="modern-button w-full bg-primary text-white hover:bg-navy-dark mt-4 text-lg py-4 shadow-lg shadow-primary/20" type="submit">
+                            Gửi yêu cầu ngay
+                        </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-navy-dark text-white pt-24 pb-12">
+<div class="content-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+<div>
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 bg-accent rounded-modern flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">precision_manufacturing</span>
+</div>
+<h2 class="text-xl font-extrabold tracking-tight uppercase">SD Automation</h2>
+</div>
+<p class="text-slate-400 text-sm leading-relaxed mb-8">
+                Cung cấp các giải pháp phần mềm marketing automation chuyên sâu, giúp tối ưu hóa hiệu suất kinh doanh cho cá nhân và doanh nghiệp.
+            </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-modern bg-white/5 flex items-center justify-center hover:bg-accent hover:text-white transition-all duration-300" href="#"><span class="material-symbols-outlined text-xl">social_leaderboard</span></a>
+<a class="w-10 h-10 rounded-modern bg-white/5 flex items-center justify-center hover:bg-accent hover:text-white transition-all duration-300" href="#"><span class="material-symbols-outlined text-xl">smart_display</span></a>
+<a class="w-10 h-10 rounded-modern bg-white/5 flex items-center justify-center hover:bg-accent hover:text-white transition-all duration-300" href="#"><span class="material-symbols-outlined text-xl">language</span></a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold uppercase mb-8 text-sm tracking-widest">Sản Phẩm</h4>
+<ul class="space-y-4 text-sm text-slate-400">
+<li><a class="hover:text-accent transition-colors" href="#">Simple Facebook Pro</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Simple Zalo Pro</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Simple TikTok</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Simple Ads</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Hệ sinh thái Combo</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold uppercase mb-8 text-sm tracking-widest">Hỗ Trợ</h4>
+<ul class="space-y-4 text-sm text-slate-400">
+<li><a class="hover:text-accent transition-colors" href="#">Cài đặt phần mềm</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Chính sách bảo hành</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Điều khoản sử dụng</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Câu hỏi thường gặp</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Liên hệ hỗ trợ</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold uppercase mb-8 text-sm tracking-widest">Văn Phòng</h4>
+<ul class="space-y-5 text-sm text-slate-400">
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-accent text-xl">location_on</span>
+<span>18 Đường 12, Khu Dân Cư Jamona, Thủ Đức, TP. Hồ Chí Minh</span>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-accent text-xl">call</span>
+<span>Hotline: 0967.9999.11</span>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-accent text-xl">mail</span>
+<span>support@sdautomation.vn</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="content-container pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-slate-500 font-medium">
+<p>© 2024 SD Automation Platform. Phát triển bởi đội ngũ kỹ thuật SD.</p>
+<div class="flex gap-4 items-center">
+<span class="px-3 py-1 bg-white/5 rounded-full border border-white/10 uppercase">Bộ Công Thương</span>
+<span class="px-3 py-1 bg-white/5 rounded-full border border-white/10 uppercase">DMCA Protected</span>
+</div>
+</div>
+</footer>
+
+</body></html>

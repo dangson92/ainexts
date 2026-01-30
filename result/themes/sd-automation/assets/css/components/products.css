@@ -1,0 +1,153 @@
+/**
+ * Products Grid Styles
+ *
+ * @package SD_Automation
+ */
+
+/* Products Section */
+.products-section {
+    position: relative;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-8);
+}
+
+/* Product Card */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg-white);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+}
+
+.product-card:hover {
+    box-shadow: var(--shadow-xl);
+}
+
+/* Product Thumbnail */
+.product-thumbnail {
+    position: relative;
+    aspect-ratio: 1;
+    padding: var(--spacing-8);
+    background: linear-gradient(135deg, var(--color-soft-blue) 0%, #fff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-thumbnail .product-icon {
+    font-size: 80px;
+    color: var(--color-primary);
+}
+
+.product-thumbnail .product-badge {
+    position: absolute;
+    top: var(--spacing-4);
+    right: var(--spacing-4);
+}
+
+/* Product Content */
+.product-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-6);
+}
+
+/* Product Title */
+.product-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    margin-bottom: var(--spacing-2);
+}
+
+.product-title a {
+    color: var(--color-text);
+    transition: color var(--transition-fast);
+}
+
+.product-title a:hover {
+    color: var(--color-accent);
+}
+
+/* Product Description */
+.product-description {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-4);
+    flex: 1;
+}
+
+/* Product Price */
+.product-price {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-4);
+}
+
+.product-price .price-sale {
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+    font-size: var(--font-size-sm);
+}
+
+.product-price .price-current {
+    color: var(--color-accent);
+    font-size: var(--font-size-xl);
+    font-weight: 800;
+}
+
+/* Product Actions */
+.product-actions {
+    display: flex;
+    gap: var(--spacing-3);
+}
+
+.product-actions .modern-button {
+    flex: 1;
+}
+
+/* Filter Bar */
+.filter-bar {
+    background: var(--color-bg-white);
+    border-bottom: 1px solid var(--color-border-light);
+    padding: var(--spacing-4) 0;
+}
+
+.filter-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+}
+
+.filter-sort {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
